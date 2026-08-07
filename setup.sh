@@ -56,6 +56,6 @@ sudo -u "${SERVER_USER}" cp -R "${STEAMCMD_DIR}/linux32" "${SERVER_HOME}/.steam/
 sudo -u "${SERVER_USER}" cp -R "$(dirname "$0")/conf" "${INSTALL_DIR}/hl2mp/cfg"
 
 # Copy service file to systemd directory
-sudo -u "${SERVER_USER}" cp "$(dirname "$0")/deploy/${SERVER_SERVICE}.service" "/etc/systemd/system/${SERVER_SERVICE}.service"
+sudo cp "$(dirname "$0")/deploy/${SERVER_SERVICE}.service" "/etc/systemd/system/${SERVER_SERVICE}.service"
 sudo -u "${SERVER_USER}" systemctl restart "${SERVER_SERVICE}"
 sudo -u "${SERVER_USER}" journalctl -u "${SERVER_SERVICE}" -f
