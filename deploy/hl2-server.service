@@ -1,0 +1,14 @@
+[Unit]
+Description=Half-Life 2 Deathmatch Dedicated Server (srcds)
+After=network.target
+
+[Service]
+Type=simple
+User=hl2
+WorkingDirectory=/home/hl2/server
+ExecStart=/home/hl2/server/srcds_run -game hl2mp -port 27015 +maxplayers 16 +map dm_lockdown +servercfgfile /home/hl2/server/hl2mp/cfg/server.cfg
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
