@@ -6,7 +6,7 @@ After=network.target
 Type=simple
 User=hldm
 WorkingDirectory=/home/hldm/server
-ExecStart=/home/hldm/gssh/run.sh
+ExecStart=/bin/bash /home/hldm/gssh/run.sh
 Restart=on-failure
 RestartSec=10
 

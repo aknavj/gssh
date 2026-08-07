@@ -2,6 +2,7 @@
 set -euo pipefail
 
 SERVER_USER="hldm"
+SERVER_SERVICE="hl1-server"
 SERVER_HOME="/home/${SERVER_USER}"
 STEAMCMD_DIR="${SERVER_HOME}/steamcmd"
 INSTALL_DIR="${SERVER_HOME}/server"
@@ -71,7 +72,7 @@ fi
 # steamcmd will prompt for password and Steam Guard code interactively
 echo "Downloading HL1 dedicated server (appid ${APP_ID})..."
 sudo -u "${SERVER_USER}" "${STEAMCMD_DIR}/steamcmd.sh" \
-    +@sSteamCmdForcePlatformType "${STEAM_PLATFORM_FORCE}" \
+    +@sSteamCmdForcePlatformType "${STEAM_PLATFORM_FORCE:-}" \
     +force_install_dir "${INSTALL_DIR}" \
     +login "${STEAM_USER}" \
     +app_update ${APP_ID} validate \
@@ -85,3 +86,8 @@ sudo -u "${SERVER_USER}" cp -R "${STEAMCMD_DIR}/linux32" "${SERVER_HOME}/.steam/
 
 # Copy config files to server directory
 sudo -u "${SERVER_USER}" cp -R "$(dirname "$0")/conf" "${INSTALL_DIR}/conf"
+
+# Copy service file to systemd directory
+sudo -u "${SERVER_USER}" cp "$(dirname "$0")/deploy/${SERVER_SERVICE}.service" "/etc/systemd/system/${SERVER_SERVICE}.service"
+sudo -u "${SERVER_USER}" systemctl restart "${SERVER_SERVICE}"
+sudo -u "${SERVER_USER}" journalctl -u "${SERVER_SERVICE}" -f

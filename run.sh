@@ -12,9 +12,10 @@ MAX_PLAYERS=16
 MAP_NAME="crossfire"
 
 cd "${INSTALL_DIR}"
-LD_LIBRARY_PATH=".:${LD_LIBRARY_PATH:-}" \
-sudo -u "${SERVER_USER}" "./${GAME_PROC}" \
-    -game "${GAME}" \
+LD_LIBRARY_PATH=".:./bin"
+export LD_LIBRARY_PATH
+exec "./${GAME_PROC}" \
+    -game "${INSTALL_DIR}/${GAME}" \
     -port "${SERVER_PORT}" \
     +maxplayers "${MAX_PLAYERS}" \
     +map "${MAP_NAME}" \
