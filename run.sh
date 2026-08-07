@@ -13,7 +13,7 @@ MAP_NAME="crossfire"
 
 cd "${INSTALL_DIR}"
 LD_LIBRARY_PATH=".:${LD_LIBRARY_PATH:-}" \
-exec "./${GAME_PROC}" \
+sudo -u "${SERVER_USER}" "./${GAME_PROC}" \
     -game "${GAME}" \
     -port "${SERVER_PORT}" \
     +maxplayers "${MAX_PLAYERS}" \
