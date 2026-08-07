@@ -4,9 +4,9 @@ After=network.target
 
 [Service]
 Type=simple
-User=hl2
-WorkingDirectory=/home/hl2/server
-ExecStart=/home/hl2/server/srcds_run -game hl2mp -port 27015 +maxplayers 16 +map dm_lockdown +servercfgfile /home/hl2/server/hl2mp/cfg/server.cfg
+User=hldm
+WorkingDirectory=/home/hldm/server
+ExecStart=/bin/bash /home/hldm/gssh/hl2/run.sh
 Restart=on-failure
 RestartSec=10
 

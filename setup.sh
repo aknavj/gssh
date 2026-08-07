@@ -5,7 +5,7 @@ SERVER_USER="hldm"
 SERVER_HOME="/home/${SERVER_USER}"
 STEAMCMD_DIR="${SERVER_HOME}/steamcmd"
 INSTALL_DIR="${SERVER_HOME}/server"
-APP_ID=320
+APP_ID=232370
 
 STEAN_PLATFORM_FORCE=linux
 STEAM_USER="anonymous"
@@ -39,7 +39,7 @@ fi
 # Download / validate HL2DM dedicated server (available anonymously)
 echo "Downloading HL2DM dedicated server (appid ${APP_ID})..."
 sudo -u "${SERVER_USER}" "${STEAMCMD_DIR}/steamcmd.sh" \
-    +@sSteamCmdForcePlatformType "${STEAM_PLATFORM_FORCE}" \
+    +@sSteamCmdForcePlatformType "${STEAM_PLATFORM_FORCE:-}" \
     +force_install_dir "${INSTALL_DIR}" \
     +login "${STEAM_USER}" \
     +app_update ${APP_ID} validate \
@@ -52,4 +52,4 @@ sudo -u "${SERVER_USER}" mkdir -p "${SERVER_HOME}/.steam"
 sudo -u "${SERVER_USER}" cp -R "${STEAMCMD_DIR}/linux32" "${SERVER_HOME}/.steam/sdk32"
 
 # Copy config files to server directory
-sudo -u "${SERVER_USER}" cp -R "$(dirname "$0")/conf" "${INSTALL_DIR}/conf"
+sudo -u "${SERVER_USER}" cp -R "$(dirname "$0")/conf" "${INSTALL_DIR}/hl2mp/cfg"

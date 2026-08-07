@@ -3,7 +3,7 @@ set -euo pipefail
 
 SERVER_USER="hldm"
 INSTALL_DIR="/home/${SERVER_USER}/server"
-CFG_DIR="conf"
+CFG_DIR=""
 
 GAME=hl2mp
 GAME_PROC=srcds_linux
@@ -18,4 +18,4 @@ sudo -u "${SERVER_USER}" "./${GAME_PROC}" \
     -port "${SERVER_PORT}" \
     +maxplayers "${MAX_PLAYERS}" \
     +map "${MAP_NAME}" \
-    +servercfgfile "${CFG_DIR}/server.cfg"
+    +servercfgfile "server.cfg"
