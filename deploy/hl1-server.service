@@ -1,0 +1,14 @@
+[Unit]
+Description=Half-Life 1 Deathmatch Dedicated Server (HLDS)
+After=network.target
+
+[Service]
+Type=simple
+User=hl
+WorkingDirectory=/home/hl/server
+ExecStart=/home/hl/server/hlds_run -game valve -port 27015 +maxplayers 16 +map crossfire +servercfgfile /home/hl/server/valve/server.cfg
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
