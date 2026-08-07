@@ -9,7 +9,7 @@ SERVER_PORT=27015
 MAX_PLAYERS=16
 MAP_NAME="crossfire"
 
-exec "${INSTALL_DIR}/hlds_run" \
+exec "${INSTALL_DIR}/hlds_linux" \
     -game valve \
     -port "${SERVER_PORT}" \
     +maxplayers "${MAX_PLAYERS}" \

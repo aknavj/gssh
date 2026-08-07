@@ -7,6 +7,9 @@ STEAMCMD_DIR="${SERVER_HOME}/steamcmd"
 INSTALL_DIR="${SERVER_HOME}/server"
 APP_ID=90
 
+STEAN_PLATFORM_FORCE=linux
+STEAM_USER="anonymous"
+
 # Must run as root
 if [[ $EUID -ne 0 ]]; then
     echo "Run as root: sudo $0" >&2
@@ -68,7 +71,7 @@ fi
 # steamcmd will prompt for password and Steam Guard code interactively
 echo "Downloading HL1 dedicated server (appid ${APP_ID})..."
 sudo -u "${SERVER_USER}" "${STEAMCMD_DIR}/steamcmd.sh" \
-    +@sSteamCmdForcePlatformType windows \
+    +@sSteamCmdForcePlatformType "${STEAM_PLATFORM_FORCE}" \
     +force_install_dir "${INSTALL_DIR}" \
     +login "${STEAM_USER}" \
     +app_update ${APP_ID} validate \
