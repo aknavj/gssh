@@ -78,3 +78,10 @@ sudo -u "${SERVER_USER}" "${STEAMCMD_DIR}/steamcmd.sh" \
     +quit
 
 echo "Setup complete. Server files: ${INSTALL_DIR}"
+
+# Post setup copy from steamcmd linux32 steamclient.so
+sudo -u "${SERVER_USER}" mkdir -p "${SERVER_HOME}/.steam"
+sudo -u "${SERVER_USER}" cp -R "${STEAMCMD_DIR}/linux32" "${SERVER_HOME}/.steam/sdk32"
+
+# Copy config files to server directory
+sudo -u "${SERVER_USER}" cp -R "$(dirname "$0")/conf" "${INSTALL_DIR}/conf"

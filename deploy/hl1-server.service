@@ -4,9 +4,9 @@ After=network.target
 
 [Service]
 Type=simple
-User=hl
-WorkingDirectory=/home/hl/server
-ExecStart=/home/hl/server/hlds_run -game valve -port 27015 +maxplayers 16 +map crossfire +servercfgfile /home/hl/server/valve/server.cfg
+User=hldm
+WorkingDirectory=/home/hldm/server
+ExecStart=/home/hldm/gssh/run.sh
 Restart=on-failure
 RestartSec=10
 
