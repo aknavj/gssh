@@ -2,12 +2,13 @@
 set -euo pipefail
 
 SERVER_USER="hldm"
+SERVER_SERVICE="hl2-server"
 SERVER_HOME="/home/${SERVER_USER}"
 STEAMCMD_DIR="${SERVER_HOME}/steamcmd"
 INSTALL_DIR="${SERVER_HOME}/server"
 APP_ID=232370
 
-STEAN_PLATFORM_FORCE=linux
+STEAM_PLATFORM_FORCE=linux
 STEAM_USER="anonymous"
 
 # Must run as root
@@ -53,3 +54,8 @@ sudo -u "${SERVER_USER}" cp -R "${STEAMCMD_DIR}/linux32" "${SERVER_HOME}/.steam/
 
 # Copy config files to server directory
 sudo -u "${SERVER_USER}" cp -R "$(dirname "$0")/conf" "${INSTALL_DIR}/hl2mp/cfg"
+
+# Copy service file to systemd directory
+sudo -u "${SERVER_USER}" cp "$(dirname "$0")/deploy/${SERVER_SERVICE}.service" "/etc/systemd/system/${SERVER_SERVICE}.service"
+sudo -u "${SERVER_USER}" systemctl restart "${SERVER_SERVICE}"
+sudo -u "${SERVER_USER}" journalctl -u "${SERVER_SERVICE}" -f
