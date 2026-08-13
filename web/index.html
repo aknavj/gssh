@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aknavj's Arcade | arcade.aknavj.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;700;800&family=Outfit:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">aknavj.arcade.com</p>
+        <h1>Aknavj's Arcade</h1>
+        <p class="subtitle">
+          Keep the legendary games alive! This is a curated list of game servers that are still up and running.
+        </p>
+
+        <div class="controls">
+          <button id="refresh-all" class="btn btn-primary" type="button">Refresh All</button>
+          <span id="last-refresh" class="meta">Last refresh: never</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Game</th>
+                <th>Server IP + Port</th>
+                <th>Client Ver.</th>
+                <th>Password Protected</th>
+                <th>Download Client</th>
+                <th>Additional Info</th>
+                <th>Alive</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="server-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="note">
+        This project was created purely as a practical 
+        learning exercise for my younger brother '@lukesik', 
+        beginning challenges of Linux server hosting, networking basics, 
+        and application process, server resources administration and more. 
+        You can follow this journey here: <a href="">Summer Workshop</a>
+      </footer>
+    </main>
+
+    <div id="info-modal" class="modal" hidden>
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <div>
+            <h2 id="modal-title">Server Information</h2>
+            <p id="modal-meta" class="modal-meta"></p>
+          </div>
+          <button id="modal-close" class="btn btn-secondary" type="button">Close</button>
+        </div>
+        <article id="modal-body" class="modal-body"></article>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script src="./servers.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
